@@ -1,3 +1,5 @@
+Lives in the [wip/scope](https://github.com/patrickdowling/temps_utile-/tree/wip/scope) branch; may be subject to rebasing (should be up to date including the screen blanking).
+
 Here’s the quick & dirty. Everything subject to change on a whim :)
 
 ## Controls
