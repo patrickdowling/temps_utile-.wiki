@@ -33,6 +33,7 @@ Left `[>]` trigger level indicator, `[1]` `[2]` = 0 offset of channel
 ## Tech
 - The ADC code has been mostly rewritten; there are now two modes:
   * `ADC_MODE_NORMAL` is how things used to work
-  * `ADC_MODE_BUFFERED` Supports faster update rates and reads input larger buffers (chunk size of 128). Timing provided by PDB.
+  * `ADC_MODE_BUFFERED` Supports faster update rates and reads input larger buffers (chunk size of 128) but for one or two channels only. Timing provided by PDB.
 - `weegfx` has had some cosmetic work done.
 - Since none of the TR inputs are connected to anything useful (timers etc) external triggers are "hacked" by setting up a DMA to read the current ADC buffer position.
+- The ADC/TR changes mean there's some additional setup/teardown on app change. Hopefully nothing's broken...
