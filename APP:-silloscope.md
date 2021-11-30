@@ -2,6 +2,8 @@ Lives in the [wip/scope](https://github.com/patrickdowling/temps_utile-/tree/wip
 
 Here’s the quick & dirty. Everything subject to change on a whim :)
 
+[[images/scope.jpg]]
+
 ## Controls
 - **UP** uni/bipolar for selected channel
 - **DOWN** Change trigger type (rising, falling, ext1, ext1, none)
