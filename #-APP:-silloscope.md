@@ -1,0 +1,36 @@
+Here’s the quick & dirty. Everything subject to change on a whim :)
+
+## Controls
+- **UP** uni/bipolar for selected channel
+- **DOWN** Change trigger type (rising, falling, ext1, ext1, none)
+- **L encoder** Channel / change timebase (press to change edit mode)
+- **R encoder** Voltage range / trigger level (press to change edit mode)
+- **Long press L** Menu
+- **Long press R** App menu as usual
+
+## Display
+Top `[?= trigger lost][trigger type]`
+
+Bottom `[channel][timebase*][uni/bipolar indicator][vertical scaling*]`
+
+Left `[>]` trigger level indicator, `[1]` `[2]` = 0 offset of channel
+
+(*) Note that these values are for the whole screen, not per division.
+
+## Known issues
+- Input noise is highly dependent on hardware revision; Might make sense to lower ADC resolution.
+- Handling of lost triggers is questionable.
+- Graticule divisions are somewhat meaningless.
+- Linked modes might work. Sometimes they don’t.
+- External triggering (TR1/TR2) is a hack and not super useful, but works (try using the same signal to TR and a CV input). It does glitch more often than regular rising/falling edge though.
+- Frequency counter is pretty good at best, wildly wrong at times. May be removed.
+- Shorter timebase; in theory there’s some headroom left, but probably not. The “500us” setting is running the DAC at 256Khz and the input conditioning isn’t set up for that anyway.
+- Longer timebases; probably.
+- Naming in progress. I'm somewhat partial to _Temps UToole_.
+
+## Tech
+- The ADC code has been mostly rewritten; there are now two modes:
+  * `ADC_MODE_NORMAL` is how things used to work
+  * `ADC_MODE_BUFFERED` Supports faster update rates and reads input larger buffers (chunk size of 128). Timing provided by PDB.
+- `weegfx` has had some cosmetic work done.
+- Since none of the TR inputs are connected to anything useful (timers etc) external triggers are "hacked" by setting up a DMA to read the current ADC buffer position.
