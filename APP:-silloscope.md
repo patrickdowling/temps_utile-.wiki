@@ -6,7 +6,7 @@ Here’s the quick & dirty. Everything subject to change on a whim :)
 
 ## Controls
 - **UP** uni/bipolar for selected channel
-- **DOWN** Change trigger type (rising, falling, ext1, ext1, none)
+- **DOWN** Change trigger type (rising, falling, ext1, ext2, none)
 - **L encoder** Channel / change timebase (press to change edit mode)
 - **R encoder** Voltage range / trigger level (press to change edit mode)
 - **Long press L** Menu
@@ -37,5 +37,7 @@ Left `[>]` trigger level indicator, `[1]` `[2]` = 0 offset of channel
   * `ADC_MODE_NORMAL` is how things used to work
   * `ADC_MODE_BUFFERED` Supports faster update rates and reads input larger buffers (chunk size of 128) but for one or two channels only. Timing provided by PDB.
 - `weegfx` has had some cosmetic work done.
-- Since none of the TR inputs are connected to anything useful (timers etc) external triggers are "hacked" by setting up a DMA to read the current ADC buffer position.
 - The ADC/TR changes mean there's some additional setup/teardown on app change. Hopefully nothing's broken...
+- Since none of the TR inputs are connected to anything useful (timers etc) external triggers are "hacked" by setting up a DMA to read the current ADC buffer position.
+- None of the TR inputs can be used for the hardware frequency counters so that's done in software. The current implementation counts the number of zero crossings per N buffers, but it might be better to derive the period from the sample counter.
+- It's possible for some sample chunks to be "lost", the core 16KHz interrupt still drives the processing. It is fairly rare (see ADC debug screen).
