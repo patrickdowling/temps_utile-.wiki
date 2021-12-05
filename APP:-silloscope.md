@@ -22,14 +22,14 @@ Left `[>]` trigger level indicator, `[1]` `[2]` = 0 offset of channel
 (*) Note that these values are for the whole screen, not per division.
 
 ## Known issues
-- Input noise is highly dependent on hardware revision; Might make sense to lower ADC resolution.
+- Input noise is highly dependent on hardware revision; Might make sense to lower ADC resolution from 12 to 8 bit since we only have 64px anyway :)
 - Handling of lost triggers is questionable.
 - Graticule divisions are somewhat meaningless.
 - Linked modes might work. Sometimes they don’t.
 - External triggering (TR1/TR2) is a hack and not super useful, but works (try using the same signal to TR and a CV input). It does glitch more often than regular rising/falling edge though.
 - Frequency counter is pretty good at best, wildly wrong at times. May be removed.
-- Shorter timebase; in theory there’s some headroom left, but probably not. The “500us” setting is running the DAC at 256Khz and the input conditioning isn’t set up for that anyway.
-- Longer timebases; probably.
+- Shorter timebase; in theory there’s some headroom left, but probably not. The “500us” setting is running the ADC at 256Khz and the input conditioning isn’t set up for that anyway -- the change in signal level as timebase decreases is obvious.
+- Longer timebases; probably possible.
 - Naming in progress. I'm somewhat partial to _Temps UToole_.
 
 ## Tech
