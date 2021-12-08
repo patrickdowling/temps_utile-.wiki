@@ -24,7 +24,7 @@ Left `[>]` trigger level indicator, `[1]` `[2]` = 0 offset of channel
 ## Known issues
 - Input noise is highly dependent on hardware revision; Might make sense to lower ADC resolution from 12 to 8 bit since we only have 64px anyway :)
 - Handling of lost triggers is questionable.
-- Graticule divisions are somewhat meaningless.
+- Graticule divisions are somewhat meaningless (but the density is adjustable in the menu under `Graticule`).
 - Linked modes might work. Sometimes they don’t.
 - External triggering (TR1/TR2) is a hack and not super useful, but works (try using the same signal to TR and a CV input). It does glitch more often than regular rising/falling edge though.
 - Frequency counter is pretty good at best, wildly wrong at times. May be removed.
