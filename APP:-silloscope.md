@@ -22,6 +22,7 @@ Left `[>]` trigger level indicator, `[1]` `[2]` = 0 offset of channel
 (*) Note that these values are for the whole screen, not per division.
 
 ## Known issues
+- Sporadic freeze; I'm assuming it's "something" with reconfiguring the ADC/DMA on the fly.
 - Input noise is highly dependent on hardware revision; Might make sense to lower ADC resolution from 12 to 8 bit since we only have 64px anyway :)
 - Handling of lost triggers is questionable.
 - Graticule divisions are somewhat meaningless (but the density is adjustable in the menu under `Graticule`).
