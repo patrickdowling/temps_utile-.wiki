@@ -9,4 +9,4 @@
 
 ## Automated Builds
 - While I have a docker container/action with Arduino/Teensy it only seems to compile single .ino projects. Boo.
-- Conversion to `platformio` might be an option.
+- ~Conversion to `platformio` might be an option.~ -> this seems to work reasonably well. At least for a first stab (and not that I'm planning any on-going releases)
